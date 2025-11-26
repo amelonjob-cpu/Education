@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration - ASSEMBLE</title>
+  
+  <link rel="preload" href="/assets/img/logo.png" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/utils.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components/buttons.css">
+  <link rel="stylesheet" href="/assets/css/components/dropdowns.css">
+  <link rel="stylesheet" href="/assets/css/components/modals.css">
+  <link rel="stylesheet" href="/assets/css/pages/subpages.css">
+  
+  <style>
+    .registration-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .form-header h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+    
+    .form-header p {
+      color: var(--text-blue);
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    @media (max-width: 768px) {
+      .form-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .google-form-container iframe {
+        min-height: 1400px;
+      }
+    }
+  </style>
+</head>
+<body class="registration-background">
+
+  <div id="header-container"></div>
+
+  <main class="registration-container">
+    <div class="form-header">
+      <h1>Join Our Learning Community</h1>
+      <p>Register now for our innovative Dinamico Learning Style programs and take the first step toward academic excellence.</p>
+    </div>
+    
+    <div class="google-form-container">
+      <iframe 
+        src="https://docs.google.com/forms/d/e/1FAIpQLSe2uEPVjkzoJEdHG49CoxfqlAa8XlB4wooUfwuhUugVXpsMAw/viewform?embedded=true" 
+        width="100%" 
+        height="1200" 
+        frameborder="0" 
+        marginheight="0" 
+        marginwidth="0">
+        Loading…
+      </iframe>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="/assets/js/components.js"></script>
+  <script src="/assets/js/main.js"></script>
+  
+  <script>
+    // Ensure the form loads properly and triggers active tab
+    window.addEventListener('load', function() {
+      // Dispatch custom event to trigger active tab after components load
+      const event = new Event('componentsLoaded');
+      document.dispatchEvent(event);
+      
+      // Adjust iframe height based on content
+      const iframe = document.querySelector('iframe');
+      iframe.onload = function() {
+        setTimeout(() => {
+          // Try to adjust height based on content
+          try {
+            const formContent = iframe.contentDocument.body.scrollHeight;
+            iframe.style.height = Math.max(formContent + 100, 1200) + 'px';
+          } catch (e) {
+            // Fallback height for cross-origin
+            iframe.style.height = '1500px';
+          }
+        }, 500);
+      };
+    });
+  </script>
+</body>
+</html>
